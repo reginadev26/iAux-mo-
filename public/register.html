@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - MMSU Cafeteria</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-utensils"></i> MMSU Auxiliary Cafeteria
+            </a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow form-card">
+                    <div class="card-body p-5">
+                        <h2 class="text-center mb-4">Registration</h2>
+                        
+                        <div id="alertContainer"></div>
+
+                        <form id="registerForm">
+                            <div class="mb-3">
+                                <label for="studentId" class="form-label">ID Number *</label>
+                                <input type="text" class="form-control" id="studentId" required placeholder="Student / Faculty / Staff ID">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="role" class="form-label">Role *</label>
+                                <select id="role" class="form-select" required>
+                                    <option value="student">Student</option>
+                                    <option value="faculty">Faculty</option>
+                                    <option value="staff">Staff</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password *</label>
+                                <input type="password" class="form-control" id="password" required minlength="8">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                                <input type="password" class="form-control" id="confirmPassword" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-2">
+                                <span id="submitText">Create Account</span>
+                                <div id="submitSpinner" class="loading-spinner d-none"></div>
+                            </button>
+                        </form>
+
+                        <div class="text-center mt-3">
+                            <p>Already have an account? Please use your campus credentials to sign in.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CORRECT SCRIPT ORDER -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script> <!-- AuthManager is defined here -->
+
+    <script>
+        // If page loaded with #registerForm, ensure the form is visible and focused
+        (function(){
+            try {
+                        // If page has ?role=... query param, preselect the role and optionally prefill ID
+                        try {
+                            const params = new URLSearchParams(window.location.search);
+                            const role = params.get('role');
+                            const id = params.get('id');
+                            if (role) {
+                                const sel = document.getElementById('role');
+                                if (sel) sel.value = role;
+                            }
+                            if (id) {
+                                const idEl = document.getElementById('studentId');
+                                if (idEl) idEl.value = id;
+                            }
+
+                            // If ?focus=1 present or if anchor #registerForm used, scroll + focus
+                            if (params.get('focus') === '1' || window.location.hash === '#registerForm') {
+                                const el = document.getElementById('registerForm');
+                                if (el) {
+                                    setTimeout(() => {
+                                        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                        const first = el.querySelector('input, select, textarea, button');
+                                        if (first) first.focus();
+                                    }, 80);
+                                }
+                            }
+                        } catch (e) { console.error(e); }
+            } catch (e) { console.error(e); }
+        })();
+
+        console.log('Register page loaded');
+        console.log('authManager defined:', typeof authManager !== 'undefined');
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const submitText = document.getElementById('submitText');
+            const submitSpinner = document.getElementById('submitSpinner');
+            
+            const studentId = document.getElementById('studentId').value;
+            const role = document.getElementById('role').value;
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Validation
+            if (password !== confirmPassword) {
+                showAlert('Passwords do not match!', 'danger');
+                return;
+            }
+
+            if (password.length < 8) {
+                showAlert('Password must be at least 8 characters long!', 'danger');
+                return;
+            }
+
+            // Show loading state
+            submitText.textContent = 'Creating Account...';
+            submitSpinner.classList.remove('d-none');
+            submitBtn.disabled = true;
+
+            try {
+                await authManager.register(studentId, name, email, password, role);
+                showAlert('Registration successful! Redirecting...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            } catch (error) {
+                showAlert(error.message, 'danger');
+            } finally {
+                submitText.textContent = 'Create Account';
+                submitSpinner.classList.add('d-none');
+                submitBtn.disabled = false;
+            }
+        });
+
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} alert-dismissible fade show`;
+            alert.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            alertContainer.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+    </script>
+        <footer class="site-footer">
+            <div class="container">
+                <p class="muted">&copy; 2025 MMSU Auxiliary Cafeteria. All Rights Reserved.</p>
+            </div>
+        </footer>
+</body>
+</html>

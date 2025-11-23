@@ -1,0 +1,221 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Theme variables for green & gold */
+    --green-500: #2e7d32;
+    --green-700: #1b5e20;
+    --gold-500: #d4af37;
+    --gold-700: #a67c00;
+    --muted-border: #e9ecef;
+    --text-default: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Green -> Deep Green background with subtle gold highlight */
+    background: linear-gradient(135deg, var(--green-500) 0%, var(--green-700) 70%);
+    min-height: 100vh;
+    color: #fff;
+}
+
+.navbar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: var(--gold-500) !important; /* gold */
+    font-size: 1.5rem;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, rgba(46,125,50,0.95) 0%, rgba(27,94,32,0.95) 100%);
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, var(--green-500) 0%, var(--gold-500) 100%); /* green -> gold */
+    border: none;
+    border-radius: 25px;
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.form-control {
+    border-radius: 10px;
+    border: 2px solid var(--muted-border);
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--green-500);
+    box-shadow: 0 0 0 0.2rem rgba(46, 125, 50, 0.15);
+}
+
+.badge {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+    color: #495057;
+}
+
+.alert {
+    border: none;
+    border-radius: 10px;
+    padding: 15px 20px;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    border: 0.25em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spinner-border 0.75s linear infinite;
+}
+
+@keyframes spinner-border {
+    to { transform: rotate(360deg); }
+}
+
+.menu-card img {
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+/* Menu-specific text color overrides: make menu card text black for readability */
+.menu-card {
+    color: #000 !important;
+    background: #fff; /* ensure card background is white so black text is readable */
+}
+.menu-card .card-title,
+.menu-card .card-text,
+.menu-card .card-footer,
+.menu-card .card-footer .btn {
+    color: #000 !important;
+}
+.menu-card .badge {
+    color: #000 !important;
+}
+
+.status-badge {
+    font-size: 0.75rem;
+}
+
+.status-pending { background-color: var(--gold-500); color: #000; } /* gold */
+.status-confirmed { background-color: var(--green-500); color: #fff; } /* green */
+.status-preparing { background-color: var(--gold-700); color: #fff; } /* darker gold */
+.status-ready { background-color: var(--green-500); color: #fff; }
+.status-completed { background-color: #6c757d; color: #fff; }
+.status-cancelled { background-color: #b71c1c; color: #fff; }
+
+.admin-stats .stat-card {
+    background: linear-gradient(135deg, var(--green-500) 0%, var(--gold-500) 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    font-size: 2rem;
+    margin-bottom: 0;
+}
+
+.reservation-item {
+    border-left: 4px solid var(--gold-500); /* gold */
+    padding-left: 15px;
+    margin-bottom: 15px;
+}
+
+.form-card {
+    background: #fff;
+    color: #000;
+}
+
+.form-card .form-label {
+    color: #495057;
+    font-weight: 500;
+}
+
+.btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #fff;
+}
+
+.btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.8);
+    color: #fff;
+}
+
+.site-footer {
+    background: rgba(0, 0, 0, 0.2);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 20px 0;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.site-footer .muted {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.nav-link {
+    color: #495057 !important;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: var(--green-500) !important;
+}
+
+.navbar-text {
+    color: #495057 !important;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 60px 0;
+    }
+    
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+}

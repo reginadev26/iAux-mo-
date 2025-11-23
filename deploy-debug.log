@@ -1,0 +1,79 @@
+[2025-11-21T09:30:54.580Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[2025-11-21T09:30:54.581Z] > authorizing via signed-in user (reginadev26@gmail.com)
+[2025-11-21T09:30:54.582Z] [iam] checking project foodreservation-1a26a for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[2025-11-21T09:30:54.584Z] Checked if tokens are valid: true, expires at: 1763718971784
+[2025-11-21T09:30:54.584Z] Checked if tokens are valid: true, expires at: 1763718971784
+[2025-11-21T09:30:54.586Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/foodreservation-1a26a:testIamPermissions [none]
+[2025-11-21T09:30:54.586Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/foodreservation-1a26a:testIamPermissions x-goog-quota-user=projects/foodreservation-1a26a
+[2025-11-21T09:30:54.586Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/foodreservation-1a26a:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[2025-11-21T09:30:55.794Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/foodreservation-1a26a:testIamPermissions 200
+[2025-11-21T09:30:55.794Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/foodreservation-1a26a:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[2025-11-21T09:30:55.795Z] Checked if tokens are valid: true, expires at: 1763718971784
+[2025-11-21T09:30:55.795Z] Checked if tokens are valid: true, expires at: 1763718971784
+[2025-11-21T09:30:55.796Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/foodreservation-1a26a [none]
+[2025-11-21T09:30:56.295Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/foodreservation-1a26a 200
+[2025-11-21T09:30:56.295Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/foodreservation-1a26a {"projectId":"foodreservation-1a26a","projectNumber":"325110232482","displayName":"foodreservation","name":"projects/foodreservation-1a26a","resources":{"hostingSite":"foodreservation-1a26a"},"state":"ACTIVE","etag":"1_cff3071d-e992-4da0-94b3-60ffb52ff4b0"}
+
+=== Deploying to 'foodreservation-1a26a'...
+
+i  deploying hosting 
+[2025-11-21T09:30:56.301Z] Checked if tokens are valid: true, expires at: 1763718971784
+[2025-11-21T09:30:56.301Z] Checked if tokens are valid: true, expires at: 1763718971784
+[2025-11-21T09:30:56.302Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/foodreservation-1a26a/versions [none]
+[2025-11-21T09:30:56.302Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/foodreservation-1a26a/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[2025-11-21T09:30:57.118Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/foodreservation-1a26a/versions 200
+[2025-11-21T09:30:57.119Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/foodreservation-1a26a/versions {"name":"projects/325110232482/sites/foodreservation-1a26a/versions/50d1b162c82fd240","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+i  hosting[foodreservation-1a26a]: beginning deploy... 
+i  hosting[foodreservation-1a26a]: found 17 files in public 
+[2025-11-21T09:30:57.143Z] [hosting] uploading with 200 concurrency
+[2025-11-21T09:30:57.148Z] Checked if tokens are valid: true, expires at: 1763718971784
+[2025-11-21T09:30:57.148Z] Checked if tokens are valid: true, expires at: 1763718971784
+[2025-11-21T09:30:57.150Z] [hosting] hash cache [cHVibGlj] stored for 17 files
+[2025-11-21T09:30:57.151Z] [hosting][hash queue][FINAL] {"max":3,"min":1,"avg":1,"active":0,"complete":17,"success":17,"errored":0,"retried":0,"total":17,"elapsed":5}
+[2025-11-21T09:30:57.151Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/325110232482/sites/foodreservation-1a26a/versions/50d1b162c82fd240:populateFiles [none]
+[2025-11-21T09:30:57.151Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/325110232482/sites/foodreservation-1a26a/versions/50d1b162c82fd240:populateFiles {"files":{"/style.css":"9f6d94cb487359257753084d53aef74f57e9930f1009ea3305403f9e1b404b42","/reservations.html":"a2d980f6260515501956ad486304fc2c063d4046d9e4823cdc8746cca007f066","/register.html":"f533826f5f1293ce274fdf9d0bebe8ceb749fd9666b7d8c6eff3a22c482c64ef","/menu.js":"46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e","/menu.html":"bffcd20cd0f7a448130982b928d11609c2c9914b65fa061b8de6a2c26b5af76d","/login.html":"cb1bf86f2067848901cccac85cf26aa81c59a1e2f502980fc8083bf6959aa854","/init-data.js":"46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e","/index.html":"dcddd5ecef655643254e281f4bd49a6baa0a763ef1924a654f2df9f994605d6d","/firebase-init.js":"6fbaa7fe02a8ca9affb812b3c9e7f8f464ba33e54521b3720d7909a0b6706804","/firebase-config.js":"46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e","/dev-seed.html":"5e8de5fd9bd117001cde146eb74e4d9c0192709e0f8be8a4919d564f97998e5e","/dashboard.html":"51ea41d101bd83671e329ea5b453ed6b36999c6671502c504a05d625f9fc3629","/auth.js":"46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e","/app.js":"46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e","/admin.js":"46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e","/admin.html":"3f41c78c78188e330b70daa6c3b83827b44fd666e1c117a27b61e9de70036d37","/404.html":"22e5f1b016eedbf5454e86146272915eed358be984c2ea664b1e52d1b2dd410e"}}
+[2025-11-21T09:30:57.626Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/325110232482/sites/foodreservation-1a26a/versions/50d1b162c82fd240:populateFiles 200
+[2025-11-21T09:30:57.627Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/325110232482/sites/foodreservation-1a26a/versions/50d1b162c82fd240:populateFiles {"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/foodreservation-1a26a/versions/50d1b162c82fd240/files"}
+[2025-11-21T09:30:57.627Z] [hosting][populate queue][FINAL] {"max":479,"min":479,"avg":479,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":479}
+[2025-11-21T09:30:57.627Z] [hosting] uploads queued: 0
+[2025-11-21T09:30:57.628Z] [hosting][upload queue][FINAL] {"max":0,"min":9999999999,"avg":0,"active":0,"complete":0,"success":0,"errored":0,"retried":0,"total":0,"elapsed":1763717457628}
+i  hosting: upload complete 
++  hosting[foodreservation-1a26a]: file upload complete 
+[2025-11-21T09:30:57.629Z] [hosting] deploy completed after 506ms
+[2025-11-21T09:30:57.629Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "site": "foodreservation-1a26a"
+    },
+    "version": "projects/325110232482/sites/foodreservation-1a26a/versions/50d1b162c82fd240"
+  }
+]
+i  hosting[foodreservation-1a26a]: finalizing version... 
+[2025-11-21T09:30:57.631Z] Checked if tokens are valid: true, expires at: 1763718971784
+[2025-11-21T09:30:57.631Z] Checked if tokens are valid: true, expires at: 1763718971784
+[2025-11-21T09:30:57.632Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/foodreservation-1a26a/versions/50d1b162c82fd240 updateMask=status%2Cconfig
+[2025-11-21T09:30:57.632Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/foodreservation-1a26a/versions/50d1b162c82fd240 {"status":"FINALIZED","config":{}}
+[2025-11-21T09:30:58.141Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/foodreservation-1a26a/versions/50d1b162c82fd240 200
+[2025-11-21T09:30:58.141Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/foodreservation-1a26a/versions/50d1b162c82fd240 {"name":"projects/325110232482/sites/foodreservation-1a26a/versions/50d1b162c82fd240","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2025-11-21T09:30:56.102394Z","createUser":{"email":"reginadev26@gmail.com"},"finalizeTime":"2025-11-21T09:30:57.285333Z","finalizeUser":{"email":"reginadev26@gmail.com"}}
+[2025-11-21T09:30:58.141Z] [hosting] finalized version for foodreservation-1a26a:[object Object]
++  hosting[foodreservation-1a26a]: version finalized 
+i  hosting[foodreservation-1a26a]: releasing new version... 
+[2025-11-21T09:30:58.142Z] Checked if tokens are valid: true, expires at: 1763718971784
+[2025-11-21T09:30:58.142Z] Checked if tokens are valid: true, expires at: 1763718971784
+[2025-11-21T09:30:58.142Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/foodreservation-1a26a/channels/live/releases versionName=projects%2F325110232482%2Fsites%2Ffoodreservation-1a26a%2Fversions%2F50d1b162c82fd240
+[2025-11-21T09:30:58.142Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/foodreservation-1a26a/channels/live/releases {}
+[2025-11-21T09:30:58.852Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/foodreservation-1a26a/channels/live/releases 200
+[2025-11-21T09:30:58.853Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/foodreservation-1a26a/channels/live/releases {"name":"projects/325110232482/sites/foodreservation-1a26a/channels/live/releases/1763717457456000","version":{"name":"projects/325110232482/sites/foodreservation-1a26a/versions/50d1b162c82fd240","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2025-11-21T09:30:56.102394Z","createUser":{"email":"reginadev26@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKJjr5okvBCNXtRsX8t5WXtEpRgf525DPEqSHyzxCdav_CUpg=mo"},"finalizeTime":"2025-11-21T09:30:57.285333Z","finalizeUser":{"email":"reginadev26@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKJjr5okvBCNXtRsX8t5WXtEpRgf525DPEqSHyzxCdav_CUpg=mo"}},"type":"DEPLOY","releaseTime":"2025-11-21T09:30:57.456Z","releaseUser":{"email":"reginadev26@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKJjr5okvBCNXtRsX8t5WXtEpRgf525DPEqSHyzxCdav_CUpg=mo"}}
+[2025-11-21T09:30:58.853Z] [hosting] release: {"name":"projects/325110232482/sites/foodreservation-1a26a/channels/live/releases/1763717457456000","version":{"name":"projects/325110232482/sites/foodreservation-1a26a/versions/50d1b162c82fd240","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2025-11-21T09:30:56.102394Z","createUser":{"email":"reginadev26@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKJjr5okvBCNXtRsX8t5WXtEpRgf525DPEqSHyzxCdav_CUpg=mo"},"finalizeTime":"2025-11-21T09:30:57.285333Z","finalizeUser":{"email":"reginadev26@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKJjr5okvBCNXtRsX8t5WXtEpRgf525DPEqSHyzxCdav_CUpg=mo"}},"type":"DEPLOY","releaseTime":"2025-11-21T09:30:57.456Z","releaseUser":{"email":"reginadev26@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocKJjr5okvBCNXtRsX8t5WXtEpRgf525DPEqSHyzxCdav_CUpg=mo"}}
++  hosting[foodreservation-1a26a]: release complete 
+
++  Deploy complete! 
+
+Project Console: https://console.firebase.google.com/project/foodreservation-1a26a/overview
+Hosting URL: https://foodreservation-1a26a.web.app

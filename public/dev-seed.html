@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dev Seed - Initialize Menu Data</title>
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container py-5">
+    <h2>Dev Seed - Initialize Menu Data</h2>
+    <p>This page calls <code>initializeMenuData()</code> to populate sample menu items.</p>
+    <div id="status" style="margin:1rem 0;padding:1rem;border:1px solid #ddd;background:#fff;color:#000;max-width:720px;"></div>
+    <button id="seedBtn" class="btn btn-primary">Populate Sample Menu</button>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase-init.js"></script>
+  <script src="init-data.js"></script>
+  <script>
+    const statusEl = document.getElementById('status');
+    const seedBtn = document.getElementById('seedBtn');
+    function log(msg){ statusEl.textContent += msg + '\n'; console.log(msg); }
+
+    seedBtn.addEventListener('click', async () => {
+      try {
+        log('Calling initializeMenuData()...');
+        await initializeMenuData();
+        log('initializeMenuData() completed.');
+      } catch (e) {
+        log('Error during initializeMenuData(): ' + (e && e.message ? e.message : e));
+        console.error(e);
+      }
+    });
+  </script>
+</body>
+</html>
